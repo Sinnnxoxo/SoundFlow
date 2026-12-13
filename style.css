@@ -1,0 +1,373 @@
+﻿.nav-link {
+    color: white;
+    font-size: 14px;
+}
+
+    .nav-link:hover {
+        color: blueviolet;
+    }
+
+.btn {
+    background-color: blueviolet;
+    color: white;
+}
+
+    .btn:hover {
+        background-color: white;
+        color: blueviolet;
+    }
+
+/* ================= MUSIC PLAYER ================= */
+.music-player {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 90px;
+    background: #151515;
+    border-top: 1px solid #292929;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    z-index: 9999;
+}
+
+
+/* SONG INFORMATION */
+
+.player-song-info {
+    display: flex;
+    align-items: center;
+    width: 25%;
+    gap: 12px;
+}
+
+.player-cover {
+    width: 55px;
+    height: 55px;
+    background: linear-gradient(135deg, #8b5cf6, #4c1d95);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 25px;
+}
+
+.song-details h6 {
+    color: white;
+    font-size: 14px;
+    margin: 0;
+}
+
+.song-details p {
+    color: #999;
+    font-size: 12px;
+    margin: 5px 0 0;
+}
+
+
+/* PLAYER CONTROLS */
+
+.player-controls {
+    width: 45%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.control-buttons {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.player-icon-btn {
+    background: transparent;
+    border: none;
+    color: #aaa;
+    font-size: 19px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+    .player-icon-btn:hover {
+        color: #a78bfa;
+    }
+
+.play-button {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: none;
+    background: #8b5cf6;
+    color: white;
+    font-size: 23px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+    .play-button:hover {
+        background: #a78bfa;
+        transform: scale(1.05);
+    }
+
+
+/* PROGRESS BAR */
+
+.progress-container {
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+    .progress-container span {
+        color: #999;
+        font-size: 11px;
+    }
+
+#progressBar {
+    width: 100%;
+    height: 4px;
+    cursor: pointer;
+    accent-color: #8b5cf6;
+}
+
+
+/* VOLUME */
+
+.player-volume {
+    width: 25%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    color: #aaa;
+}
+
+#volumeBar {
+    width: 100px;
+    accent-color: #8b5cf6;
+    cursor: pointer;
+}
+
+
+/* PAGE SPACING */
+
+body {
+    padding-bottom: 110px;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .music-player {
+        padding: 0 12px;
+        height: 85px;
+    }
+
+    .player-song-info {
+        width: 35%;
+    }
+
+    .player-controls {
+        width: 65%;
+    }
+
+    .player-volume {
+        display: none;
+    }
+
+    .player-cover {
+        width: 42px;
+        height: 42px;
+    }
+
+    .song-details h6 {
+        font-size: 12px;
+    }
+
+    .song-details p {
+        font-size: 10px;
+    }
+
+    .control-buttons {
+        gap: 12px;
+    }
+}
+
+/* ================= SOUND FLOW IMPROVEMENTS ================= */
+
+/* PAGE LAYOUT */
+
+body {
+    padding-top: 75px;
+    padding-bottom: 110px;
+    background-color: #121212;
+}
+
+
+/* PLAYER SONG DETAILS */
+
+.player-song-info {
+    min-width: 0;
+}
+
+.song-details {
+    min-width: 0;
+    overflow: hidden;
+}
+
+    .song-details h6,
+    .song-details p {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+.player-cover {
+    flex-shrink: 0;
+}
+
+
+/* PLAYER BUTTONS */
+
+.player-icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+    .player-icon-btn:focus {
+        outline: none;
+    }
+
+.play-button {
+    flex-shrink: 0;
+}
+
+
+/* PLAYER PROGRESS */
+
+#progressBar {
+    accent-color: blueviolet;
+}
+
+    #progressBar:hover {
+        cursor: pointer;
+    }
+
+
+/* VOLUME */
+
+#volumeBar {
+    accent-color: blueviolet;
+}
+
+
+/* RESPONSIVE PLAYER */
+
+@media (max-width: 576px) {
+
+    .music-player {
+        height: 80px;
+        padding: 0 10px;
+    }
+
+    .player-song-info {
+        width: 40%;
+        gap: 7px;
+    }
+
+    .player-controls {
+        width: 60%;
+    }
+
+    .player-cover {
+        width: 38px;
+        height: 38px;
+        font-size: 18px;
+    }
+
+    .player-icon-btn {
+        font-size: 15px;
+    }
+
+    .control-buttons {
+        gap: 9px;
+    }
+
+    .play-button {
+        width: 33px;
+        height: 33px;
+        font-size: 20px;
+    }
+
+    .progress-container {
+        gap: 5px;
+    }
+
+        .progress-container span {
+            font-size: 9px;
+        }
+
+    .player-volume {
+        display: none;
+    }
+}
+
+.album-song-row {
+    transition: background-color 0.2s ease;
+    cursor: pointer;
+}
+
+    .album-song-row:hover {
+        background-color: #252525;
+    }
+
+    .album-song-row.active {
+        background-color: #252525;
+    }
+
+        .album-song-row.active .song-title {
+            color: #a78bfa !important;
+        }/**/
+
+
+.playlist-song-row {
+    padding: 15px;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+}
+
+    .playlist-song-row:hover {
+        background-color: #252525;
+    }
+
+    .playlist-song-row.active {
+        background-color: #252525;
+    }
+
+        .playlist-song-row.active .song-title {
+            color: #a78bfa !important;
+        }
+
+
+.remove-playlist-song-btn {
+    border: none;
+    color: #888;
+}
+
+    .remove-playlist-song-btn:hover {
+        background-color: #dc3545;
+        color: white;
+    }
